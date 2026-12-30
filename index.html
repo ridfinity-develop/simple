@@ -59,17 +59,11 @@ body {
     flex-direction: column;
     align-items: flex-end;
     gap: 5px;
-    position: relative;
 }
 
 .update-time {
     font-size: 13px;
     color: #9ca3af;
-}
-
-.settings-dropdown-wrapper {
-    position: relative;
-    display: inline-block;
 }
 
 .settings-button {
@@ -87,65 +81,11 @@ body {
     cursor: pointer;
     text-decoration: none;
     transition: .2s;
-    font-family: inherit;
-    font-size: 14px;
 }
 
 .settings-button:hover {
     background: #4b5563;
     transform: translateY(-1px);
-}
-
-.system-dropdown-menu {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: calc(100% + 8px);
-    min-width: 190px;
-    background: #1f2937;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    padding: 6px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    z-index: 1000;
-}
-
-.system-dropdown-menu.show {
-    display: block;
-}
-
-.system-dropdown-item {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    padding: 10px 14px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: #e5e7eb;
-    font-size: 14px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    text-align: left;
-    text-decoration: none;
-    transition: .15s;
-}
-
-.system-dropdown-item:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
-}
-
-.system-dropdown-item.active {
-    background: #6366f1;
-    color: white;
-}
-
-.system-dropdown-divider {
-    height: 1px;
-    background: rgba(255, 255, 255, 0.1);
-    margin: 6px 4px;
 }
 
 /* =====================================================
@@ -557,71 +497,13 @@ body {
         <div class="logo-title">⚡ RiD Finity Dashboard</div>
     </div>
     <div class="settings-area">
-        <div class="settings-dropdown-wrapper">
-            <button type="button" id="systemMenuBtn" class="settings-button" onclick="toggleSystemMenu(event)">
-                <span class="gear">⚙</span>
-                <span class="settings-text" id="currentSystemLabel">ระบบใหม่</span>
-            </button>
-            <div id="systemDropdownMenu" class="system-dropdown-menu">
-                <button type="button" id="btnSysNew" class="system-dropdown-item active" onclick="switchSystem('new')">ระบบใหม่</button>
-                <button type="button" id="btnSysOld" class="system-dropdown-item" onclick="switchSystem('old')">ระบบเก่า</button>
-                <div class="system-dropdown-divider"></div>
-                <a class="system-dropdown-item" href="https://docs.google.com/spreadsheets/d/1dqbNGPB0gKAAUmTLTmVdMqdpkw_PVCR6HTDyuoQ9asc/edit?usp=sharing" target="_blank" rel="noopener noreferrer">⚙ ตั้งค่า (Sheet)</a>
-            </div>
-        </div>
+        <a class="settings-button" href="https://docs.google.com/spreadsheets/d/1dqbNGPB0gKAAUmTLTmVdMqdpkw_PVCR6HTDyuoQ9asc/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+            <span class="gear">⚙</span>
+            <span class="settings-text">ตั้งค่า</span>
+        </a>
         <div id="updateTime" class="update-time">อัพเดทข้อมูลแล้วเมื่อ กำลังเชื่อมต่อ...</div>
     </div>
 </div>
-
-<!-- =====================================================
-     ระบบใหม่ (เปิดมาให้อยู่ในระบบใหม่)
-===================================================== -->
-<div id="system-new">
-    <!-- บนสุด: 🗣️ เสียงพากย์ (เริ่มต้นซ่อน) -->
-    <div class="card">
-        <div class="card-header-flex" style="margin-bottom: 18px;">
-            <div class="card-title">
-                🗣️ เสียงพากย์
-                <button id="btnToggleNewVoice" class="toggle-btn" onclick="toggleSection('newVoiceBody', 'btnToggleNewVoice')" title="ซ่อน/แสดง">🙈</button>
-            </div>
-        </div>
-        <div id="newVoiceBody" style="display: none;">
-            <div id="newVoiceButtons" class="quick-buttons"></div>
-        </div>
-    </div>
-
-    <!-- ต่อลงมา: 🤖 บอล AI -->
-    <div class="card">
-        <div class="card-header-flex" style="margin-bottom: 18px;">
-            <div class="card-title">
-                🎬 Shorts AI
-                <button id="btnToggleNewShortsAi" class="toggle-btn" onclick="toggleSection('newShortsAiBody', 'btnToggleNewShortsAi')" title="ซ่อน/แสดง">👁️</button>
-            </div>
-        </div>
-        <div id="newShortsAiBody">
-            <div id="newShortsAiTopBtn" class="inline-quick-buttons"></div>
-            <div id="newShortsAiContainer"></div>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="card-header-flex" style="margin-bottom: 18px;">
-            <div class="card-title">
-                🤖 บอล AI
-                <button id="btnToggleNewAiBall" class="toggle-btn" onclick="toggleSection('newAiBallBody', 'btnToggleNewAiBall')" title="ซ่อน/แสดง">👁️</button>
-            </div>
-        </div>
-        <div id="newAiBallBody">
-            <div id="newAiBallTopBtn" class="inline-quick-buttons"></div>
-            <div id="newAiContainer"></div>
-        </div>
-    </div>
-</div>
-
-<!-- =====================================================
-     ระบบเก่า (คงเดิมแบบตอนนี้ทั้งหมด)
-===================================================== -->
-<div id="system-old" style="display: none;">
 
 <!-- TAB NAVIGATION & CONTENT -->
 <div class="tab-nav">
@@ -792,8 +674,6 @@ body {
     </div>
 </div>
 
-</div> <!-- END #system-old -->
-
 </div>
 
 <!-- TOAST -->
@@ -836,48 +716,6 @@ let DATA = {
 };
 
 let sentStatus = {};
-
-/* =====================================================
-   SYSTEM SWITCHING (ระบบใหม่ / ระบบเก่า)
-===================================================== */
-function toggleSystemMenu(e) {
-    if (e) e.stopPropagation();
-    const menu = document.getElementById("systemDropdownMenu");
-    if (menu) menu.classList.toggle("show");
-}
-
-function switchSystem(system) {
-    const newEl = document.getElementById("system-new");
-    const oldEl = document.getElementById("system-old");
-    const btnNew = document.getElementById("btnSysNew");
-    const btnOld = document.getElementById("btnSysOld");
-    const label = document.getElementById("currentSystemLabel");
-    const menu = document.getElementById("systemDropdownMenu");
-
-    if (system === "new") {
-        newEl.style.display = "block";
-        oldEl.style.display = "none";
-        btnNew.classList.add("active");
-        btnOld.classList.remove("active");
-        label.textContent = "ระบบใหม่";
-    } else {
-        newEl.style.display = "none";
-        oldEl.style.display = "block";
-        btnNew.classList.remove("active");
-        btnOld.classList.add("active");
-        label.textContent = "ระบบเก่า";
-    }
-
-    if (menu) menu.classList.remove("show");
-}
-
-document.addEventListener("click", function(e) {
-    const wrapper = document.querySelector(".settings-dropdown-wrapper");
-    const menu = document.getElementById("systemDropdownMenu");
-    if (menu && wrapper && !wrapper.contains(e.target)) {
-        menu.classList.remove("show");
-    }
-});
 
 /* =====================================================
    TOGGLE SECTION HELPER
@@ -1112,19 +950,16 @@ function renderTeamQuickButtons() {
    VOICE BUTTONS (เสียงพากย์)
 ===================================================== */
 function renderVoiceButtons() {
-    const containerIds = ["voiceButtons", "newVoiceButtons"];
-    containerIds.forEach(function(id) {
-        const container = document.getElementById(id);
-        if (!container) return;
-        container.innerHTML = "";
+    const container = document.getElementById("voiceButtons");
+    if(!container) return;
+    container.innerHTML = "";
 
-        (DATA.voiceButtons || []).forEach(function(item, index) {
-            const button = document.createElement("button");
-            button.className = "quick-button";
-            button.textContent = item.name || "ปุ่ม " + (index + 1);
-            button.onclick = function() { fetchAndCopy(button, item); };
-            container.appendChild(button);
-        });
+    (DATA.voiceButtons || []).forEach(function(item, index) {
+        const button = document.createElement("button");
+        button.className = "quick-button";
+        button.textContent = item.name || "ปุ่ม " + (index + 1);
+        button.onclick = function() { fetchAndCopy(button, item); };
+        container.appendChild(button);
     });
 }
 
@@ -1225,71 +1060,57 @@ function renderLogos() {
    SHORTS AI
 ===================================================== */
 function renderShortsAi() {
-    const targets = [
-        { top: "shortsAiTopBtn", body: "shortsAiContainer" },
-        { top: "newShortsAiTopBtn", body: "newShortsAiContainer" }
-    ];
+    const topBtnContainer = document.getElementById("shortsAiTopBtn");
+    topBtnContainer.innerHTML = "";
 
-    targets.forEach(function(t) {
-        const topBtnContainer = document.getElementById(t.top);
-        const container = document.getElementById(t.body);
-        if (!topBtnContainer || !container) return;
+    if (DATA.btnA7_B7) {
+        const btn1 = createInlineQuickButton(DATA.btnA7_B7);
+        if (btn1) topBtnContainer.appendChild(btn1);
+    }
+    if (DATA.btnF10_G10) {
+        const btn2 = createInlineQuickButton(DATA.btnF10_G10);
+        if (btn2) topBtnContainer.appendChild(btn2);
+    }
+    if (DATA.btnA39_B39) {
+        const btn3 = createInlineQuickButton(DATA.btnA39_B39);
+        if (btn3) topBtnContainer.appendChild(btn3);
+    }
 
-        topBtnContainer.innerHTML = "";
-        if (DATA.btnA7_B7) {
-            const btn1 = createInlineQuickButton(DATA.btnA7_B7);
-            if (btn1) topBtnContainer.appendChild(btn1);
-        }
-        if (DATA.btnF10_G10) {
-            const btn2 = createInlineQuickButton(DATA.btnF10_G10);
-            if (btn2) topBtnContainer.appendChild(btn2);
-        }
-        if (DATA.btnA39_B39) {
-            const btn3 = createInlineQuickButton(DATA.btnA39_B39);
-            if (btn3) topBtnContainer.appendChild(btn3);
-        }
+    const container = document.getElementById("shortsAiContainer");
+    container.innerHTML = "";
 
-        container.innerHTML = "";
-        const row1 = createInputRow({ label: "LM Shorts AI", row: 31, download: false });
-        container.appendChild(row1);
+    const row1 = createInputRow({ label: "LM Shorts AI", row: 31, download: false });
+    container.appendChild(row1);
 
-        const row2 = createInputRow({ label: "GPT Shorts AI", row: 39, download: false });
-        container.appendChild(row2);
-    });
+    const row2 = createInputRow({ label: "GPT Shorts AI", row: 39, download: false });
+    container.appendChild(row2);
 }
 
 /* =====================================================
    AI
 ===================================================== */
 function renderAI() {
-    const targets = [
-        { top: "aiBallTopBtn", body: "aiContainer" },
-        { top: "newAiBallTopBtn", body: "newAiContainer" }
-    ];
+    const topBtnContainer = document.getElementById("aiBallTopBtn");
+    topBtnContainer.innerHTML = "";
 
-    targets.forEach(function(t) {
-        const topBtnContainer = document.getElementById(t.top);
-        const container = document.getElementById(t.body);
-        if (!topBtnContainer || !container) return;
+    if (DATA.btnA8_B8) {
+        const btn1 = createInlineQuickButton(DATA.btnA8_B8);
+        if (btn1) topBtnContainer.appendChild(btn1);
+    }
+    
+    if (DATA.btnF22_G22) {
+        const btn2 = createInlineQuickButton(DATA.btnF22_G22);
+        if (btn2) topBtnContainer.appendChild(btn2);
+    }
 
-        topBtnContainer.innerHTML = "";
-        if (DATA.btnA8_B8) {
-            const btn1 = createInlineQuickButton(DATA.btnA8_B8);
-            if (btn1) topBtnContainer.appendChild(btn1);
-        }
-        
-        if (DATA.btnF22_G22) {
-            const btn2 = createInlineQuickButton(DATA.btnF22_G22);
-            if (btn2) topBtnContainer.appendChild(btn2);
-        }
+    const container = document.getElementById("aiContainer");
+    container.innerHTML = "";
 
-        container.innerHTML = "";
-        for (let i = 0; i < 3; i++) {
-            const rowNum = 32 + i;
-            const row = createInputRow({ label: "บอล AI คู่ที่ " + (i + 1), row: rowNum, download: false });
-            container.appendChild(row);
-        }
-    });
+    for (let i = 0; i < 3; i++) {
+        const rowNum = 32 + i;
+        const row = createInputRow({ label: "บอล AI คู่ที่ " + (i + 1), row: rowNum, download: false });
+        container.appendChild(row);
+    }
 }
 
 /* =====================================================
